@@ -155,7 +155,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               children: [
                 _buildYellowButton(data['button']!, () {
                   if (_currentPage == _onboardingData.length - 1) {
-                    Navigator.pushReplacementNamed(context, AppRouter.mainWrapper);
+                    Navigator.pushReplacementNamed(context, AppRouter.login);
                   } else {
                     _nextPage();
                   }

@@ -1,5 +1,12 @@
 import 'package:get_it/get_it.dart';
 import '../network/api_client.dart';
+import '../services/firebase/auth_services.dart';
+
+// Feature: Auth
+import '../../features/auth/presentation/manager/cubit_login/auth_login_cubit.dart';
+import '../../features/auth/presentation/manager/cubit_register/auth_register_cubit.dart';
+import '../../features/auth/presentation/manager/cubit_google/google_cubit.dart';
+import '../../features/auth/presentation/manager/cubit_forget_password/forget_password_cubit.dart';
 
 // Feature: Movies
 import '../../features/movies/data/datasources/movies_remote_data_source.dart';
@@ -21,6 +28,13 @@ final sl = GetIt.instance;
 Future<void> initServiceLocator() async {
   // Core
   sl.registerLazySingleton<ApiClient>(() => ApiClient());
+  sl.registerLazySingleton<AuthServices>(() => AuthServices());
+
+  // Features - Auth
+  sl.registerFactory(() => AuthLoginCubit(sl()));
+  sl.registerFactory(() => AuthRegisterCubit(sl()));
+  sl.registerFactory(() => GoogleCubit(sl()));
+  sl.registerFactory(() => ForgetPasswordCubit(sl()));
 
   // Features - Movies
   // Data sources
